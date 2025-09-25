@@ -1,16 +1,22 @@
-const { app, BrowserWindow } = require('electron/main')
+const { app, BrowserWindow, ipcMain } = require('electron/main')
 const path = require('node:path')
+
+ipcMain.handle('GetUserData', async () => {
+  const getUserData = require('./api/get_user_data');
+  const userData = await getUserData();
+  return userData;
+});
 
 function createWindow () {
   const win = new BrowserWindow({
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'index/preload.js')
     }
   })
 
-  win.loadFile('index.html')
+  win.loadFile('index/index.html')
 }
 
 app.whenReady().then(() => {
