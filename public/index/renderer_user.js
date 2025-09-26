@@ -1,4 +1,3 @@
-
 // use the api to get the user data
 window.api.getData(data => {
     // get the users full name

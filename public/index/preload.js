@@ -6,5 +6,12 @@ contextBridge.exposeInMainWorld('api', {
       callback(data);
     });
     ipcRenderer.send('GetUserData');
+  },
+  
+  getServerData: (callback) => {
+    ipcRenderer.once('GetUserServerResponse', (event, data) => {
+      callback(data);
+    });
+    ipcRenderer.send('GetUserServer');
   }
 });

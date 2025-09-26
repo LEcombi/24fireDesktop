@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>24 fire - Desktop</title>
+    <title>24fire - Desktop</title>
     <link rel="stylesheet" href="index.css">
 </head>
-<script src="renderer.js"></script>
+<script src="renderer_user.js"></script>
+
 <body>
     <div class="container">
         <aside class="sidebar">
@@ -18,10 +19,27 @@
                     <div id="balance" class="profile-balance"></div>
                 </div>
             </div>
+            <div class="total-services">
+                <div class="total-services-additions" id="total-services-additions">error while fetching total services additions</div>
+                <div class="KVM Server" id="kvm-server">error while fetching KVM Server data</div>
+                <div class="Webspace" id="webspace">error while fetching Webspace data</div>
+                <div class="Domains" id="domains">error while fetching Domains data</div>
+            </div>
         </aside>
         <main class="main-content">
-            <h1>Hello, Electron!</h1>
+            <div class="servers-header">
+                <h1>Deine Server & Services</h1>
+                <div class="loading-indicator" id="loading-indicator">Lade Server-Daten...</div>
+            </div>
+            <div class="servers-container" id="servers-container">
+                <!-- Server werden hier dynamisch eingefügt -->
+            </div>
         </main>
     </div>
+    <script src="renderer_server.js"></script>
+    <footer class="footer">
+        24fireDesktop &ndash; Server Verwaltung &copy; 2025<br>
+        WERE NOT AFFILIATED WITH 24fire GmbH
+    </footer>
 </body>
 </html>
