@@ -1,6 +1,6 @@
 
 // use the api to get the user data
-window.api.getData().then(data => {
+window.api.getData(data => {
     // get the users full name
     const user = data.data.firstname + ' ' + data.data.lastname;
     // get the users email

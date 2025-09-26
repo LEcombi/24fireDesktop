@@ -1,5 +1,10 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
-  getData: () => ipcRenderer.invoke('GetUserData')
+  getData: (callback) => {
+    ipcRenderer.once('GetUserDataResponse', (event, data) => {
+      callback(data);
+    });
+    ipcRenderer.send('GetUserData');
+  }
 });
