@@ -12,11 +12,11 @@ function createWindow () {
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(__dirname, 'index/preload.js')
+      preload: path.join(__dirname, 'public/index/preload.js')
     }
   })
 
-  win.loadFile('index/index.html')
+  win.loadFile('public/index/index.html')
 }
 
 app.whenReady().then(() => {
